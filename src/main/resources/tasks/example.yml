@@ -32,6 +32,15 @@ description: []
 # 如果要这么做，请在修改后执行 /sweettask reset <任务ID> 重置所有玩家的子任务计数
 sub-tasks:
   - break DIAMOND_ORE or DEEPSLATE_DIAMOND_ORE 64; &f挖掘钻石矿石 &e%current%&7/&e%max%
+# 任务开始时执行的命令，与任务完成奖励格式相同
+# 玩家进入服务器时，将会清理所有过期任务，并且随机抽取任务，补齐任务列表
+# 玩家手动刷新任务时，会随机抽取任务，补齐任务列表
+# 任务被抽到即视为“任务开始”
+task-start-commands: []
+# 自定义变量，用于“任务开始时执行的命令”，格式为 %custom_<键>%
+# 可适用于本配置以及 config.yml，示例: %custom_foo%
+custom-values:
+  foo: bar
 # 任务完成奖励
 # [console]控制台执行
 # [player]玩家执行

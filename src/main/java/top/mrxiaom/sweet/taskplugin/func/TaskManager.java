@@ -7,8 +7,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.permissions.Permissible;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import top.mrxiaom.pluginbase.actions.ActionProviders;
+import top.mrxiaom.pluginbase.api.IAction;
 import top.mrxiaom.pluginbase.func.AutoRegister;
 import top.mrxiaom.pluginbase.utils.AdventureUtil;
+import top.mrxiaom.pluginbase.utils.ListPair;
 import top.mrxiaom.pluginbase.utils.Pair;
 import top.mrxiaom.pluginbase.utils.Util;
 import top.mrxiaom.sweet.taskplugin.SweetTask;
@@ -36,6 +39,10 @@ public class TaskManager extends AbstractModule {
     private final Comparator<Pair<String, Integer>> permComparator = Comparator.comparingInt(Pair::getValue);
     private final Map<EnumTaskType, TaskTypeInstance> taskTypes = new HashMap<>();
     private LocalTime resetTime;
+    private final List<IAction> startTaskCommandsAll = new ArrayList<>();
+    private final List<IAction> startTaskCommandsDaily = new ArrayList<>();
+    private final List<IAction> startTaskCommandsWeekly = new ArrayList<>();
+    private final List<IAction> startTaskCommandsMonthly = new ArrayList<>();
     public TaskManager(SweetTask plugin) {
         super(plugin);
         for (EnumTaskType taskType : EnumTaskType.values()) {
@@ -88,6 +95,15 @@ public class TaskManager extends AbstractModule {
         if (!parseResetTime(config.getString("reset-time", "4:00:00"))) {
             warn("[config.yml] reset-time 设定错误，已使用默认值 4:00:00");
         }
+
+        startTaskCommandsAll.clear();
+        startTaskCommandsAll.addAll(ActionProviders.loadActions(config, "task-start-commands.all"));
+        startTaskCommandsDaily.clear();
+        startTaskCommandsDaily.addAll(ActionProviders.loadActions(config, "task-start-commands.daily"));
+        startTaskCommandsWeekly.clear();
+        startTaskCommandsWeekly.addAll(ActionProviders.loadActions(config, "task-start-commands.weekly"));
+        startTaskCommandsMonthly.clear();
+        startTaskCommandsMonthly.addAll(ActionProviders.loadActions(config, "task-start-commands.monthly"));
 
         reloadMaxTasksCounts(config);
         reloadMaxRefreshCounts(config);
@@ -286,6 +302,33 @@ public class TaskManager extends AbstractModule {
                 LocalDateTime expireTime = nextOutdate(task.type);
                 if (DEBUG) info("添加任务 " + task.id + ": " + task.name + " (" + expireTime + "过期)");
                 playerCache.addTask(task, expireTime);
+
+                List<IAction> actions = new ArrayList<>(startTaskCommandsAll);
+                switch (task.type) {
+                    case DAILY:
+                        actions.addAll(startTaskCommandsDaily);
+                        break;
+                    case WEEKLY:
+                        actions.addAll(startTaskCommandsWeekly);
+                        break;
+                    case MONTHLY:
+                        actions.addAll(startTaskCommandsMonthly);
+                        break;
+                }
+                actions.addAll(task.startCommands);
+                if (!actions.isEmpty()) {
+                    ListPair<String, Object> r = new ListPair<>();
+                    r.add("%file%", task.id);
+                    r.add("%name%", task.name);
+                    r.add("%weight%", task.weight);
+                    for (Map.Entry<String, String> entry : task.customValues.entrySet()) {
+                        r.add("%custom_" + entry.getKey() + "%", entry.getValue());
+                    }
+                    plugin.getScheduler().runTask(() -> {
+                        ActionProviders.run(plugin, playerCache.player, actions, r);
+                    });
+                }
+
             } else {
                 if (DEBUG) warn("任务 " + id + " 不存在");
             }

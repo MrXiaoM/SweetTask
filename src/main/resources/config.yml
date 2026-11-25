@@ -43,6 +43,19 @@ refresh-counts:
   monthly:
     default: 5
 
+# 玩家的各周期任务开始时执行的命令，每个任务执行一次，与任务完成奖励格式相同
+# 玩家进入服务器时，将会清理所有过期任务，并且随机抽取任务，补齐任务列表
+# 玩家手动刷新任务时，会随机抽取任务，补齐任务列表
+# 任务被抽到即视为“任务开始”
+# 支持 MiniMessage，PAPI 变量，以及额外变量:
+# %file% - 任务ID
+# %name% - 任务名
+task-start-commands:
+  all: []
+  daily: []
+  weekly: []
+  monthly: []
+
 # 不同类型的任务完成提示
 # 支持 MiniMessage，以及 PAPI 变量
 done-tips:

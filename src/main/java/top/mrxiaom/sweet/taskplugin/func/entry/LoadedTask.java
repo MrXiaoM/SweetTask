@@ -20,7 +20,9 @@ import top.mrxiaom.sweet.taskplugin.tasks.EnumTaskType;
 import top.mrxiaom.sweet.taskplugin.tasks.ITask;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static top.mrxiaom.pluginbase.actions.ActionProviders.loadActions;
 
@@ -35,6 +37,8 @@ public class LoadedTask {
     public final String name;
     public final List<String> description;
     public final List<ITask> subTasks;
+    public final List<IAction> startCommands;
+    public final Map<String, String> customValues;
     public final List<IAction> rewards;
     public final List<String> rewardsLore;
     public final String overrideDoneTips;
@@ -56,6 +60,8 @@ public class LoadedTask {
         this.name = name;
         this.description = description;
         this.subTasks = subTasks;
+        this.startCommands = new ArrayList<>();
+        this.customValues = new HashMap<>();
         this.rewards = rewards;
         this.rewardsLore = rewardsLore;
         this.overrideDoneTips = overrideDoneTips;
@@ -91,6 +97,13 @@ public class LoadedTask {
             } else {
                 parent.warn("[tasks/" + id + "] 无效的子任务: " + s);
             }
+        }
+        this.startCommands = loadActions(config, "task-start-commands");
+        this.customValues = new HashMap<>();
+        ConfigurationSection section = config.getConfigurationSection("custom-values");
+        if (section != null) for (String key : section.getKeys(false)) {
+            String value = String.valueOf(section.get(key));
+            this.customValues.put(key, value);
         }
         this.rewards = loadActions(config, "rewards");
         this.rewardsLore = config.getStringList("rewards-lore");
