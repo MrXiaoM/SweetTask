@@ -308,6 +308,7 @@ public class SweetTask extends BukkitPlugin {
             return null;
         });
         pluginIcons.register(VanillaIcon.PROVIDER);
+        pluginIcons.register(HeadBase64Icon.PROVIDER);
         pluginIcons.register(PluginBaseIcon.PROVIDER);
 
         if (has("CraftEngine")) {
