@@ -56,14 +56,14 @@ dependencies {
     // ItemsAdder
     compileOnly("com.github.LoneDev6:api-itemsadder:3.6.1")
     // CustomFishing
-    compileOnly("net.momirealms:custom-fishing:2.3.22")
+    compileOnly("net.momirealms:custom-fishing:2.3.29")
     // CraftEngine
-    compileOnly("net.momirealms:craft-engine-core:26.9.1")
-    compileOnly("net.momirealms:craft-engine-bukkit:26.9.1")
+    compileOnly("net.momirealms:craft-engine-core:26.12")
+    compileOnly("net.momirealms:craft-engine-bukkit:26.12")
     // SX-Item
-    compileOnly("com.github.Saukiya:SX-Item:4.4.9")
+    compileOnly("com.github.Saukiya:SX-Item:4.5.13")
     // NeigeItems
-    compileOnly("pers.neige.neigeitems:NeigeItems:1.21.128")
+    compileOnly("pers.neige.neigeitems:NeigeItems:1.22.2")
     compileOnly(base.depend.annotations)
 
     base.library(LibraryHelper.adventure("4.25.0"))
