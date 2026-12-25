@@ -32,10 +32,7 @@ import top.mrxiaom.sweet.taskplugin.economy.IEconomy;
 import top.mrxiaom.sweet.taskplugin.economy.PlayerPointsEconomy;
 import top.mrxiaom.sweet.taskplugin.economy.VaultEconomy;
 import top.mrxiaom.sweet.taskplugin.icons.*;
-import top.mrxiaom.sweet.taskplugin.matchers.BlockMatcher;
-import top.mrxiaom.sweet.taskplugin.matchers.EnchantMatcher;
-import top.mrxiaom.sweet.taskplugin.matchers.EntityMatcher;
-import top.mrxiaom.sweet.taskplugin.matchers.ItemMatcher;
+import top.mrxiaom.sweet.taskplugin.matchers.*;
 import top.mrxiaom.sweet.taskplugin.matchers.block.AnyBlockMatcher;
 import top.mrxiaom.sweet.taskplugin.matchers.block.CraftEngineBlockMatcher;
 import top.mrxiaom.sweet.taskplugin.matchers.block.VanillaAgeableBlockMatcher;
@@ -46,6 +43,8 @@ import top.mrxiaom.sweet.taskplugin.matchers.entity.AnyEntityMatcher;
 import top.mrxiaom.sweet.taskplugin.matchers.entity.MythicEntityMatcher;
 import top.mrxiaom.sweet.taskplugin.matchers.entity.VanillaEntityMatcher;
 import top.mrxiaom.sweet.taskplugin.matchers.item.*;
+import top.mrxiaom.sweet.taskplugin.matchers.potion.AnyPotionMatcher;
+import top.mrxiaom.sweet.taskplugin.matchers.potion.VanillaPotionMatcher;
 import top.mrxiaom.sweet.taskplugin.mythic.IMythic;
 import top.mrxiaom.sweet.taskplugin.mythic.Mythic4;
 import top.mrxiaom.sweet.taskplugin.mythic.Mythic5;
@@ -108,6 +107,7 @@ public class SweetTask extends BukkitPlugin {
 
     private final Map<String, IEconomy> economies = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
     private final IRegistry<ItemMatcher.Provider> itemMatchers = new SimpleRegistry<>();
+    private final IRegistry<PotionMatcher.Provider> potionMatchers = new SimpleRegistry<>();
     private final IRegistry<BlockMatcher.Provider> blockMatchers = new SimpleRegistry<>();
     private final IRegistry<EntityMatcher.Provider> entityMatchers = new SimpleRegistry<>();
     private final IRegistry<EnchantMatcher.Provider> enchantMatchers = new SimpleRegistry<>();
@@ -130,6 +130,10 @@ public class SweetTask extends BukkitPlugin {
 
     public IRegistry<ItemMatcher.Provider> itemMatchers() {
         return itemMatchers;
+    }
+
+    public IRegistry<PotionMatcher.Provider> potionMatchers() {
+        return potionMatchers;
     }
 
     public IRegistry<EnchantMatcher.Provider> enchantMatchers() {
@@ -196,6 +200,7 @@ public class SweetTask extends BukkitPlugin {
                 .reload();
 
         registerBuiltInItemMatchers();
+        registerBuiltInPotionMatchers();
         registerBuiltInBlockMatchers();
         registerBuiltInEntityMatchers();
         registerBuiltInPluginIcons();
@@ -252,6 +257,7 @@ public class SweetTask extends BukkitPlugin {
         TaskItemBroken.register();
         TaskMove.register();
         TaskCook.register();
+        TaskBrew.register();
         if (has("CustomFishing")) {
             TaskCustomFishing.register();
         }
@@ -279,6 +285,11 @@ public class SweetTask extends BukkitPlugin {
         if (has("SX-Item")) {
             itemMatchers.register(SXItemMatcher.PROVIDER);
         }
+    }
+
+    private void registerBuiltInPotionMatchers() {
+        potionMatchers.register(AnyPotionMatcher.PROVIDER);
+        potionMatchers.register(VanillaPotionMatcher.PROVIDER);
     }
 
     private void registerBuiltInBlockMatchers() {
