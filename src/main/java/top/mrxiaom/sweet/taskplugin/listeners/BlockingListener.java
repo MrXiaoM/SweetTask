@@ -35,7 +35,7 @@ public class BlockingListener extends AbstractListener<Player, String> {
 
     @Override
     protected boolean isNotMatch(String matcher, Player entry) {
-        return true;
+        return false;
     }
 
     @SuppressWarnings("deprecation")

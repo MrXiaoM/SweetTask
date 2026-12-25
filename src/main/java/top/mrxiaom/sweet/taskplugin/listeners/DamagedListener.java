@@ -34,7 +34,7 @@ public class DamagedListener extends AbstractListener<Player, String> {
 
     @Override
     protected boolean isNotMatch(String matcher, Player entry) {
-        return true;
+        return false;
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
