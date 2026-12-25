@@ -250,6 +250,7 @@ public class SweetTask extends BukkitPlugin {
         TaskBlocking.register();
         TaskTrade.register();
         TaskItemBroken.register();
+        TaskMove.register();
         if (has("CustomFishing")) {
             TaskCustomFishing.register();
         }
