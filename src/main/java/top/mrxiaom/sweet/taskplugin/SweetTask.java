@@ -249,6 +249,8 @@ public class SweetTask extends BukkitPlugin {
         TaskPlaceholder.register();
         TaskPlain.register();
         TaskCustom.register();
+        TaskGainExp.register();
+        TaskGainLevel.register();
         TaskDeath.register();
         TaskAttackDamage.register();
         TaskDamaged.register();

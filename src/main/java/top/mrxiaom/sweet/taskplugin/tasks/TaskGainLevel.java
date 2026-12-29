@@ -10,7 +10,7 @@ public class TaskGainLevel implements ITask {
     }
     public static void register() {
         ITask.registerParser(TYPE, (args, actionTips, warn) -> {
-            Integer level = Util.parseInt(args[1]).orElse(null);
+            Integer level = args.length > 1 ? Util.parseInt(args[1]).orElse(null) : null;
             if (level == null) {
                 warn.accept("未输入等级");
                 return null;
