@@ -10,7 +10,7 @@ public class TaskGainExp implements ITask {
     }
     public static void register() {
         ITask.registerParser(TYPE, (args, actionTips, warn) -> {
-            Integer exp = Util.parseInt(args[1]).orElse(null);
+            Integer exp = args.length > 1 ? Util.parseInt(args[1]).orElse(null) : null;
             if (exp == null) {
                 warn.accept("未输入经验值");
                 return null;
